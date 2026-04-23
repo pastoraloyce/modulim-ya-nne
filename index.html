@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Moduli ya Nne Kamili | Pastor Aloyce</title>
+    <style>
+        :root {
+            --bg-color: #f4f7f6;
+            --card-bg: #ffffff;
+            --text-color: #2d3436;
+            --accent-color: #6c5ce7;
+            --secondary-color: #00cec9;
+            --header-grad: linear-gradient(120deg, #667eea, #764ba2);
+            --font-family: 'Segoe UI', sans-serif;
+        }
+
+        [data-theme="dark"] {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-color: #f1f5f9;
+            --accent-color: #a29bfe;
+            --secondary-color: #81ecec;
+            --header-grad: linear-gradient(135deg, #1e293b, #0f172a);
+        }
+
+        * { box-sizing: border-box; transition: all 0.3s ease; }
+
+        body {
+            margin: 0;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: var(--font-family);
+            line-height: 1.8;
+        }
+
+        /* Progress Bar */
+        #progress-container {
+            position: fixed; top: 0; width: 100%; height: 6px;
+            background: rgba(0,0,0,0.1); z-index: 1000;
+        }
+        #progress-bar { height: 100%; background: var(--secondary-color); width: 0%; }
+
+        /* Toolbar */
+        .toolbar {
+            position: sticky; top: 6px; display: flex; justify-content: center;
+            gap: 10px; padding: 10px; background: var(--card-bg);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1); z-index: 999; flex-wrap: wrap;
+        }
+        .toolbar button, .toolbar select {
+            padding: 8px 12px; border-radius: 5px; border: 1px solid #ddd;
+            background: var(--card-bg); color: var(--text-color); cursor: pointer;
+        }
+
+        header { background: var(--header-grad); color: white; padding: 50px 20px; text-align: center; }
+        .container { max-width: 900px; margin: auto; padding: 20px; }
+        
+        .card {
+            background: var(--card-bg); border-radius: 15px; padding: 30px;
+            margin-bottom: 25px; box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+
+        h2 { color: var(--accent-color); margin-top: 0; }
+        .section {
+            border-left: 6px solid var(--secondary-color);
+            padding: 15px; margin: 20px 0; background: rgba(0, 206, 201, 0.05);
+            border-radius: 8px;
+        }
+        .quote {
+            background: #fff9db; padding: 12px; border-left: 5px solid #fcc419;
+            font-style: italic; margin: 15px 0; border-radius: 4px;
+        }
+
+        /* Quiz Styles */
+        .quiz-item {
+            background: var(--bg-color); padding: 20px; border-radius: 10px;
+            margin-bottom: 15px; border: 1px solid #ddd;
+        }
+        textarea {
+            width: 100%; padding: 12px; border-radius: 8px; border: 1px solid #ccc;
+            margin: 10px 0; font-family: inherit;
+        }
+        .guide-btn {
+            background: var(--accent-color); color: white; border: none;
+            padding: 10px 20px; border-radius: 6px; cursor: pointer;
+            opacity: 0.4; pointer-events: none;
+        }
+        .guide-btn.active { opacity: 1; pointer-events: auto; }
+        .answer-box {
+            display: none; background: #dff9fb; padding: 15px;
+            margin-top: 10px; border-radius: 8px; border-left: 4px solid var(--accent-color);
+        }
+
+        .stats-box {
+            background: var(--header-grad); color: white; padding: 15px;
+            border-radius: 10px; text-align: center; margin-bottom: 20px;
+        }
+
+        .congrats {
+            display: none; background: #55efc4; padding: 30px;
+            border-radius: 15px; text-align: center; color: #004d40;
+            margin-top: 20px;
+        }
+        .footer { text-align: center; padding: 40px; color: #777; }
+    </style>
+</head>
+<body>
+
+<div id="progress-container"><div id="progress-bar"></div></div>
+
+<div class="toolbar">
+    <button onclick="toggleTheme()">🌓 Dark Mode</button>
+    <select onchange="changeFont(this.value)">
+        <option value="sans-serif">Sans-Serif</option>
+        <option value="serif">Serif</option>
+        <option value="'Times New Roman', serif">Times New Roman</option>
+        <option value="monospace">Monospace</option>
+    </select>
+    <button onclick="changeFontSize(1)">A+</button>
+    <button onclick="changeFontSize(-1)">A-</button>
+</div>
+
+<header>
+    <h1>MODULI YA NNE</h1>
+    <p>Namna ya Kuishi na Mwanamke Mwenye Nguvu ya Kiuchumi, Kielimu, Maarufu na Nyanja Nyingine</p>
+    <p>Mwandishi: <b>Pastor Aloyce</b></p>
+</header>
+
+<div class="container" id="main-content">
+    <div class="card">
+        <h3>UTANGULIZI</h3>
+        <p>Katika ulimwengu wa sasa, wanawake wengi wamepiga hatua kubwa katika elimu, uchumi, uongozi na umaarufu. Hii ni baraka, lakini pia inaweza kuleta changamoto ndani ya ndoa ikiwa hekima haitatumika.</p>
+        <div class="quote">“Kaeni nao kwa akili…” — 1 Petro 3:7</div>
+
+        <div class="section">
+            <h2>1. Tambua kwamba uwezo wake ni baraka, si tishio</h2>
+            <p>Wanaume wengi huingiwa na hofu wanapooa mwanamke aliyefanikiwa kuliko wao.</p>
+            <p><b>Mfano wa Kibiblia:</b> Mwanamke wa Mithali 31</p>
+            <div class="quote">“Moyo wa mumewe humwamini…” — Mithali 31:11</div>
+            <p><b>Somo:</b> Usishindane na mkeo — mshirikishe.</p>
+        </div>
+
+        <div class="section">
+            <h2>2. Weka msingi wa heshima ya pande zote</h2>
+            <p>Mwanamke mwenye mafanikio anahitaji kuheshimiwa kama mtu, si kupuuzwa kwa sababu ni mke.</p>
+            <p><b>Mfano wa Kibiblia:</b> Abigaili na Daudi</p>
+            <div class="quote">“Abarikiwe busara yako…” — 1 Samweli 25:33</div>
+            <p><b>Somo:</b> Heshima si nafasi ya mtu, ni tabia ya moyo.</p>
+        </div>
+
+        <div class="section">
+            <h2>3. Epuka mashindano ya ndani ya ndoa</h2>
+            <p>Changamoto kubwa hutokea pale ndoa inageuka kuwa uwanja wa mashindano.</p>
+            <p><b>Mfano wa Kibiblia:</b> Sara na Abrahamu (Mwanzo 16:5)</p>
+            <p><b>Somo:</b> Ndoa si mashindano — ni ushirikiano.</p>
+        </div>
+
+        <div class="section">
+            <h2>4. Jifunze kuwasiliana kwa hekima</h2>
+            <p>Mwanamke mwenye elimu ana uwezo mkubwa wa kuchambua mambo — mawasiliano ni muhimu.</p>
+            <p><b>Mfano wa Kibiblia:</b> Priska na Akwila (Matendo 18:26)</p>
+            <p><b>Somo:</b> Zungumza ili kuelewana, si kushinda hoja.</p>
+        </div>
+
+        <div class="section">
+            <h2>5. Linda nafasi yako kama kiongozi kwa upendo</h2>
+            <div class="quote">“Waume wapendeni wake zenu…” — Waefeso 5:25</div>
+            <p><b>Mfano wa Kibiblia:</b> Boazi na Ruthu</p>
+            <p><b>Somo:</b> Uongozi bora ni wa huduma, si utawala wa kimabavu.</p>
+        </div>
+
+        <div class="section">
+            <h2>6. Kuwa na usalama wa ndani (Self-confidence)</h2>
+            <p>Wivu husababisha uharibifu kama ilivyokuwa kwa Sauli na Daudi (1 Samweli 18:9).</p>
+            <p><b>Somo:</b> Usijilinganishe — tambua thamani yako ndani ya Kristo.</p>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>MASWALI 10 YA TATHMINI</h2>
+        <div class="stats-box">Maendeleo: <span id="count">0</span> / 10 | <span id="perc">0</span>%</div>
+        
+        <div id="quiz-container">
+            <div class="quiz-item">
+                <p>1. Je, unahisi tishio unapokuwa na mwenza aliyefanikiwa? Kwa nini?</p>
+                <textarea id="in1" oninput="check(1)" placeholder="Andika hapa..."></textarea>
+                <button id="btn1" class="guide-btn" onclick="reveal(1)">Onesha Mwongozo</button>
+                <div id="g1" class="answer-box">Jifunze kuona mafanikio yake kama faida ya familia, si tishio.</div>
+            </div>
+
+            <div class="quiz-item">
+                <p>2. Ni kwa namna gani unaweza kuonyesha heshima kwa mkeo?</p>
+                <textarea id="in2" oninput="check(2)" placeholder="Andika hapa..."></textarea>
+                <button id="btn2" class="guide-btn" onclick="reveal(2)">Onesha Mwongozo</button>
+                <div id="g2" class="answer-box">Sikiliza, thamini mchango wake, na mheshimu mbele ya wengine.</div>
+            </div>
+
+            <div class="quiz-item">
+                <p>3. Unaepukaje mashindano ndani ya nyumba?</p>
+                <textarea id="in3" oninput="check(3)" placeholder="Andika hapa..."></textarea>
+                <button id="btn3" class="guide-btn" onclick="reveal(3)">Onesha Mwongozo</button>
+                <div id="g3" class="answer-box">Fanyeni kazi kama timu badala ya kushindana.</div>
+            </div>
+
+            <div class="quiz-item">
+                <p>4. Mawasiliano yako yakoje kwa mke mwenye uwezo mkubwa?</p>
+                <textarea id="in4" oninput="check(4)" placeholder="Andika hapa..."></textarea>
+                <button id="btn4" class="guide-btn" onclick="reveal(4)">Onesha Mwongozo</button>
+                <div id="g4" class="answer-box">Yajenge kwa kusikiliza na kuongea kwa hekima.</div>
+            </div>
+
+            <div class="quiz-item">
+                <p>5. Unajiamini kiasi gani bila kujilinganisha naye?</p>
+                <textarea id="in5" oninput="check(5)" placeholder="Andika hapa..."></textarea>
+                <button id="btn5" class="guide-btn" onclick="reveal(5)">Onesha Mwongozo</button>
+                <div id="g5" class="answer-box">Tambua thamani yako bila kujilinganisha na kipato chake.</div>
+            </div>
+
+            <div class="quiz-item">
+                <p>6. Ni mfano gani wa Biblia unakuvutia katika haya?</p>
+                <textarea id="in6" oninput="check(6)" placeholder="Andika hapa..."></textarea>
+                <button id="btn6" class="guide-btn" onclick="reveal(6)">Onesha Mwongozo</button>
+                <div id="g6" class="answer-box">Chagua mfano kama wa Akwila na Priska unaokujenga.</div>
+            </div>
+
+            <div class="quiz-item">
+                <p>7. Unajifunza nini kutoka kwa Yezebeli?</p>
+                <textarea id="in7" oninput="check(7)" placeholder="Andika hapa..."></textarea>
+                <button id="btn7" class="guide-btn" onclick="reveal(7)">Onesha Mwongozo</button>
+                <div id="g7" class="answer-box">Nguvu bila maadili huleta uharibifu wa kudumu.</div>
+            </div>
+
+            <div class="quiz-item">
+                <p>8. Je, unaweza kushirikiana naye kama timu moja?</p>
+                <textarea id="in8" oninput="check(8)" placeholder="Andika hapa..."></textarea>
+                <button id="btn8" class="guide-btn" onclick="reveal(8)">Onesha Mwongozo</button>
+                <div id="g8" class="answer-box">Ndiyo, kwa kuweka malengo ya pamoja ya kifamilia.</div>
+            </div>
+
+            <div class="quiz-item">
+                <p>9. Nafasi ya upendo ni ipi katika ndoa ya namna hii?</p>
+                <textarea id="in9" oninput="check(9)" placeholder="Andika hapa..."></textarea>
+                <button id="btn9" class="guide-btn" onclick="reveal(9)">Onesha Mwongozo</button>
+                <div id="g9" class="answer-box">Ni msingi wa uongozi na mafanikio ya ndoa yoyote.</div>
+            </div>
+
+            <div class="quiz-item">
+                <p>10. Utafanya nini kuanzia leo baada ya somo hili?</p>
+                <textarea id="in10" oninput="check(10)" placeholder="Andika hapa..."></textarea>
+                <button id="btn10" class="guide-btn" onclick="reveal(10)">Onesha Mwongozo</button>
+                <div id="g10" class="answer-box">Anza kuboresha mawasiliano na kuonyesha heshima ya dhati.</div>
+            </div>
+        </div>
+
+        <button id="final-btn" style="display:none; width:100%; padding:15px; background:var(--secondary-color); color:white; border:none; border-radius:10px; cursor:pointer; font-size:18px;" onclick="finish()">Kamilisha na Upokee Zawadi</button>
+
+        <div id="congrats" class="congrats">
+            <h2>🎉 Hongera kwa kukamilisha Moduli ya Nne 🎉</h2>
+            <p>Umeonyesha ukomavu kwa kujibu maswali yote kwa umakini.</p>
+            <div style="font-size: 20px; margin-top: 10px;">🎁 <b>ZAWADI:</b> Ndoa yako itajengwa kwa hekima na utulivu.</div>
+        </div>
+    </div>
+</div>
+
+<div class="footer">Imeandaliwa na Pastor Aloyce | DCC Kisesa Mwanza</div>
+
+<script>
+    let solved = new Set();
+
+    // Toolbar logic
+    function toggleTheme() {
+        const b = document.body;
+        b.setAttribute('data-theme', b.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+    }
+    function changeFont(f) { document.body.style.fontFamily = f; }
+    let sz = 18;
+    function changeFontSize(d) { sz += d; document.getElementById('main-content').style.fontSize = sz+'px'; }
+
+    // Progress Bar
+    window.onscroll = () => {
+        let s = document.documentElement.scrollTop;
+        let h = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+        document.getElementById('progress-bar').style.width = (s/h*100) + '%';
+    }
+
+    // Quiz Logic
+    function check(id) {
+        let val = document.getElementById('in'+id).value.trim();
+        let btn = document.getElementById('btn'+id);
+        if(val.length > 3) btn.classList.add('active');
+        else btn.classList.remove('active');
+    }
+
+    function reveal(id) {
+        document.getElementById('g'+id).style.display = 'block';
+        solved.add(id);
+        let count = solved.size;
+        document.getElementById('count').innerText = count;
+        document.getElementById('perc').innerText = count * 10;
+        if(count === 10) document.getElementById('final-btn').style.display = 'block';
+    }
+
+    function finish() {
+        document.getElementById('congrats').style.display = 'block';
+        document.getElementById('final-btn').style.display = 'none';
+    }
+</script>
+
+</body>
+</html>
